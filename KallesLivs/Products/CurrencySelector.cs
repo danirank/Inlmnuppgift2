@@ -20,13 +20,6 @@ namespace KallesLivs.Products
 
         public string SelectedCurrency { get; private set; } = "SEK";
         
-        //public Dictionary <string , CultureInfo> currencyFormat = new Dictionary<string, CultureInfo>
-        //{
-        //    {"SEK", new CultureInfo("sv-SE") },
-        //    {"USD", new CultureInfo("en-US") },
-        //    {"EUR", new CultureInfo("fr-FR") },
-        //    {"GBP", new CultureInfo("en-GB") }
-        //};
 
         public string SelectCurrency()
         {

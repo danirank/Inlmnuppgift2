@@ -42,6 +42,7 @@ namespace KallesLivs.Customers
         {
             if (productId == 0) return;
             Product productToAdd = productCatalog.FirstOrDefault(p => p.Id == productId);
+
             if (productToAdd != null)
             {
                 if (_cart.Contains(productToAdd))
