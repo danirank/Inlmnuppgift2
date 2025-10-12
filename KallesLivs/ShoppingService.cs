@@ -81,7 +81,7 @@ namespace KallesLivs
             }
             if (selectedCategoryIndex == 0)
             {
-                return; // Return to previous menu
+                return; 
             }
             ProductCategory selectedCategory = categories[selectedCategoryIndex - 1];
             var filteredProducts = Store.Products.Where(p => p.Category == selectedCategory).ToList();
@@ -123,8 +123,11 @@ namespace KallesLivs
             Console.Clear();
             Console.Write("Enter product name to search: ");
             string input = Console.ReadLine().ToLower();
-            var matchingProducts = Store.Products.Where(p => p.Name.ToLower().Contains(input)).ToList();
-            if (matchingProducts.Count == 0)
+
+            //Linq
+            var matchingProducts = from Product in Store.Products where Product.Name.ToLower().Contains(input) select Product;
+            //var matchingProducts = Store.Products.Where(p => p.Name.ToLower().Contains(input)).ToList();
+            if (matchingProducts.Count() == 0) //Om lAmbad express ändra till .Count
             {
                 Console.WriteLine("No products found matching your search.");
                 Store.PressAnyKeyToContinue();
@@ -244,7 +247,7 @@ namespace KallesLivs
             Console.Clear();
             string selectedCurrency = CurrencySelector.SelectCurrency();
             CurrencySelector.ChangeCurrencyCultureAndCalculateNewPrices(selectedCurrency, Store.Products);
-            Console.WriteLine($"Currency changed to {selectedCurrency}. All product prices have been updated.");
+            
             Store.PressAnyKeyToContinue();
         }
        

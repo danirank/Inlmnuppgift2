@@ -107,7 +107,7 @@ namespace KallesLivs.Customers
             _cart = new List<Product>();
             TotalPrice = 0;
         } 
-        public int NumberOfItemsInCart() => _cart.Count;
+       
 
         public decimal TotalPriceAfterChangedCurrency()
         {

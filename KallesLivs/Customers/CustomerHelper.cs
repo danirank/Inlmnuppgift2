@@ -12,8 +12,6 @@ namespace KallesLivs.Customers
     public class CustomerHelper
     {
         
-        //public List<Customer> Customers { get; set; } = CustomersDBService.Load();
-
         
         
         private (string, string) SetUserNameAndPassword()
@@ -52,8 +50,8 @@ namespace KallesLivs.Customers
         }
         public Customer CreateNewCustomer()
         {
-            //Hämtar id
             var all = CustomersDBService.LoadAll();
+            //Hämtar id, nödvändigt? - Testa om 
             Customer.InitializeIdCounter(all);
 
             var (name, password) = SetUserNameAndPassword();
@@ -65,7 +63,7 @@ namespace KallesLivs.Customers
 
         }
 
-        //Log in existing customer
+        
         public Customer LogIn()
         {
 
@@ -126,6 +124,8 @@ namespace KallesLivs.Customers
             Console.ReadKey();
         }
 
+
+        //Updatera Cunstomer beroende på hur mycket hen har handlat för totalt
         public Customer UpdateMemberLevel(Customer c)
         {
             Customer upgraded = new();

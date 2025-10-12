@@ -114,15 +114,15 @@ namespace KallesLivs.DBService
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
                 Directory.CreateDirectory(dir);
 
-            // 1) Läs in befintliga kunder
+            //Läs in befintliga kunder
             var customers = File.Exists(path) ? LoadAll() : new List<Customer>();
 
-            // 2) Ersätt om samma Id finns, annars lägg till
+            // Kollar om kund finns
             var idx = customers.FindIndex(c => c.Id == customer.Id);
             if (idx >= 0) customers[idx] = customer;
             else customers.Add(customer);
 
-            // 3) Skriv över hela filen (nu när vi har full lista)
+            // Sparar alla kunder
             using var writer = new StreamWriter(path, false, Encoding.UTF8);
             foreach (var c in customers)
             {
